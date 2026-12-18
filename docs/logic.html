@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore logic gates made from collisions between Lenia gliders.">
+  <title>Collision Logic · Lenia Gallery</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="data/logic/index.js"></script>
+  <script defer src="logic.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-title">
+    <div><a class="section-link" href="./">Lenia Gallery</a><h1>Collision logic</h1></div>
+    <label class="preset-group">Gate <select id="gate"></select></label>
+  </header>
+  <div class="layout">
+    <section class="viewer" aria-labelledby="gate-name">
+      <header class="case"><h2 id="gate-name"></h2><p id="formula"></p></header>
+      <div class="board-wrap logic-board">
+        <canvas id="collision-board" aria-label="Numerically simulated Lenia collision. The dashed outline marks the detector when one is used." role="img"></canvas>
+      </div>
+      <div class="toolbar" role="group" aria-label="Playback">
+        <button id="logic-play" class="primary" type="button">Play</button>
+        <button id="logic-step" type="button">Step</button>
+        <button id="logic-restart" type="button">Restart</button>
+        <span class="counter">Update <output id="logic-update">0</output></span>
+      </div>
+      <label class="scrubber-label">Replay frame<input id="logic-frame" type="range" min="0" value="0"></label>
+      <p id="logic-status" role="status"></p>
+    </section>
+    <aside class="controls">
+      <div class="logic-copy">
+        <h2>Inputs</h2>
+        <div id="inputs" role="group" aria-label="Input bits"></div>
+        <p id="gate-explanation"></p>
+      </div>
+      <div class="logic-copy">
+        <h2>Truth table</h2>
+        <p class="logic-hint">Select a row to replay that input combination.</p>
+        <table id="truth-table" aria-label="Truth table"></table>
+      </div>
+      <p class="logic-hint">Replays use numerically simulated gliders. Each gate has its own initial arrangement and readout. <a href="https://arxiv.org/abs/2609.01348">Related research on collision logic</a></p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

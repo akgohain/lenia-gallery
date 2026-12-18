@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run the Lenia patterns from the poster and explore how the update rule changes their behavior.">
+  <title>Lenia Gallery</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="data/presets.js"></script>
+  <script defer src="data/splitpea.js"></script>
+  <script defer src="lenia.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-title">
+    <h1>Lenia Gallery</h1>
+    <nav class="site-nav" aria-label="Gallery">
+      <a class="section-link" href="logic.html">Logic gates</a>
+      <div class="preset-group">
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+      </div>
+    </nav>
+  </header>
+  <div class="layout">
+    <section class="viewer" aria-labelledby="case-name">
+      <header class="case">
+        <h2 id="case-name"></h2>
+        <p id="case-note"></p>
+      </header>
+      <div class="board-wrap">
+        <canvas id="board" width="128" height="128" tabindex="0"
+          aria-label="Periodic simulation board. Click to plant the preset, or use the arrow keys and Enter."></canvas>
+      </div>
+      <div class="toolbar" role="group" aria-label="Playback">
+        <button id="play" type="button" class="primary">Pause</button>
+        <button id="step" type="button">Step</button>
+        <button id="restart" type="button">Restart</button>
+        <button id="clear" type="button">Clear</button>
+        <span class="counter">Update <output id="updates">0</output></span>
+      </div>
+      <div id="seed-help" class="viewer-tools">
+        <span>Click the board to plant another copy.</span>
+      </div>
+      <label id="scrubber" hidden>Replay frame <input id="frame" type="range" min="0" max="8" value="0"></label>
+    </section>
+    <aside class="controls" aria-label="Simulation settings">
+      <fieldset id="rule">
+        <legend>Update rule</legend>
+        <div id="rule-sliders"></div>
+        <div class="select-grid">
+          <label>Growth curve<select id="growth"><option value="polynomial">Polynomial</option><option value="gaussian">Gaussian</option></select></label>
+          <label>Kernel profile<select id="kernel"><option value="polynomial">Polynomial</option><option value="bump">Smooth bump</option><option value="gaussian">Gaussian</option></select></label>
+        </div>
+        <details id="ring-controls">
+          <summary>Kernel rings</summary>
+          <label class="rings-row">Ring count <select id="rings"><option>1</option><option>2</option><option>3</option></select></label>
+          <div id="weights"></div>
+        </details>
+        <button type="button" id="reset-rule" class="text-button">Restore preset rule</button>
+      </fieldset>
+      <p id="replay-note" hidden>Splitpea shows saved frames from the three-channel run. Playback and color controls are available.</p>
+      <section class="display" aria-labelledby="display-title">
+        <h2 id="display-title">Display</h2>
+        <label>Colormap<select id="colormap">
+          <option value="gray">Black to white</option>
+          <option value="green">Paper green</option>
+          <option value="viridis">Viridis</option>
+          <option value="classic">Lenia rainbow</option>
+          <option value="ember">Ember</option>
+          <option value="custom">Custom</option>
+        </select></label>
+        <div id="custom-colors" hidden>
+          <label>Low <input type="color" id="low-color" value="#000000"></label>
+          <label>High <input type="color" id="high-color" value="#f2b357"></label>
+        </div>
+        <div id="color-scale" aria-hidden="true"></div>
+        <div class="scale-labels" aria-label="Activation from 0 to 1"><span>0</span><span>Activation</span><span>1</span></div>
+        <label class="slider" for="rate"><span>Playback speed <output id="rate-value">24</output></span><input type="range" id="rate" min="1" max="60" value="24"></label>
+      </section>
+    </aside>
+  </div>
+  <noscript>Enable JavaScript to run the gallery.</noscript>
+</main>
+</body>
+</html>
